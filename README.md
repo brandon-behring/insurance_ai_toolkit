@@ -6,15 +6,12 @@
 ![Status](https://img.shields.io/badge/status-v0.4.0-blue)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://insurance-ai-toolkit.streamlit.app)
 
 ---
 
-## Live Demo
+## Web UI (run locally)
 
-**Try it now:** [https://insurance-ai-toolkit.streamlit.app](https://insurance-ai-toolkit.streamlit.app)
-
-The web UI demonstrates the full workflow:
+A Streamlit web UI demonstrates the full workflow across six pages:
 - **Dashboard** — Run all 4 crews with one click
 - **Underwriting** — Medical extraction, risk classification
 - **Reserves** — VM-21, CTE70, sensitivity analysis
@@ -22,7 +19,10 @@ The web UI demonstrates the full workflow:
 - **Behavior** — Dynamic lapse curves, withdrawal modeling
 - **Scenarios** — What-if analysis
 
-> No installation required. All calculations run with real LangGraph crews.
+```bash
+# Offline mode — synthetic fixtures, no API keys (see Quick Start to install)
+INSURANCE_AI_MODE=offline streamlit run src/insurance_ai/web/app.py
+```
 
 ---
 
@@ -326,7 +326,7 @@ Demonstrates **regulatory calculation concepts** (VM-21/VM-22). **NOT FOR PRODUC
 - **Streamlit web UI** with 6 pages, 8 chart types
 - **Real LangGraph crews** replace mock implementations
 - Full workflow orchestration (UW → Reserve + Behavior → Hedging)
-- Deployed to Streamlit Cloud
+- Streamlit Cloud–ready (Dockerfile + `DEPLOYMENT.md`)
 
 ### ✅ v0.2.1
 - CSV export for all crews
@@ -391,5 +391,5 @@ For detailed design decisions, see:
 
 **Last Updated:** 2025-12-17
 **Version:** v0.4.0
-**Status:** Live on Streamlit Cloud
+**Status:** Active — web UI runs locally
 **Maintained By:** [Brandon Behring](https://www.linkedin.com/in/brandon-behring/)
